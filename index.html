@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Подготовка к собеседованию в ИИ</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Курс ИИ"><link rel="apple-touch-icon" href="znachok.png"><link rel="icon" href="znachok.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:24px;background:#fff;color:#1d1f20;font:19px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:100%;max-width:420px}img{display:block;width:88px;height:88px;margin-bottom:16px}h1{font-size:30px;line-height:1.2;margin:0 0 20px}p{margin:0 0 16px}label{display:block;font-weight:600;margin-bottom:8px}
+input,button{width:100%;min-height:56px;border-radius:14px;font:inherit}input{border:2px solid #777d80;background:#fff;color:inherit;padding:0 16px;font-size:22px;margin-bottom:12px}button{border:0;background:#1d1f20;color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.55}
+input:focus-visible,button:focus-visible{outline:3px solid #e2572b;outline-offset:3px}
+.pol{height:12px;border-radius:6px;background:#e6e8e9;overflow:hidden;margin-bottom:12px}.pol i{display:block;height:100%;background:#e2572b;transform:scaleX(0);transform-origin:0 0;transition:transform .3s}.osh{color:#a3221a;font-weight:600}[hidden]{display:none!important}
+</style></head><body><main>
+<img src="znachok.png" alt="">
+<h1>Подготовка к собеседованию в ИИ</h1>
+<form id="f" hidden><label for="k">Код доступа</label><input id="k" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="b">Открыть</button></form>
+<div id="z"><p id="s" role="status">Открываю…</p><div class="pol" id="pol" hidden><i></i></div></div>
+<p class="osh" id="o" role="alert"></p><button id="p" type="button" hidden>Попробовать ещё раз</button>
+<noscript><p class="osh">Включите JavaScript в браузере.</p></noscript>
+</main><script>
+(function(){
+var $=function(i){return document.getElementById(i)},sw=navigator.serviceWorker;
+function osh(t){$('z').hidden=true;$('f').hidden=true;$('o').textContent=t;$('p').hidden=false}
+$('p').onclick=function(){location.reload()};
+if(!sw||!window.DecompressionStream||!window.crypto||!crypto.subtle){osh(window.isSecureContext===false?'Откройте страницу по адресу, который начинается с https.':'Этот браузер не подходит. Откройте ссылку в Safari или Chrome (на iPhone и iPad нужна iOS 16.4 или новее).');$('p').hidden=true;return}
+function spr(m,hod){return sw.ready.then(function(r){return new Promise(function(ok,net){var c=new MessageChannel();c.port1.onmessage=function(e){var d=e.data;if(d.oshibka)return net(new Error(d.oshibka));if(hod&&!d.gotovo)return hod(d);ok(d)};r.active.postMessage(m,[c.port2])})})}
+var staraya=false,NET='Не получилось загрузить. Проверьте интернет и попробуйте ещё раз.';
+function skachat(){$('f').hidden=true;$('z').hidden=false;$('o').textContent='';$('s').textContent='Открываю…';
+ return spr({t:'skachat'},function(d){$('pol').hidden=false;$('s').textContent='Загружаю курс: '+(d.g/1e6).toFixed(1)+' из '+(d.vsego/1e6).toFixed(1)+' МБ';$('pol').firstChild.style.transform='scaleX('+d.g/d.vsego+')'})
+ .then(function(){$('s').textContent='Открываю курс…';location.replace('./')})
+ .catch(function(){if(staraya&&!/staraya/.test(location.search))return location.replace('./?staraya');osh(NET)})}
+function forma(t){$('z').hidden=true;$('f').hidden=false;$('b').disabled=false;$('o').textContent=t||'';$('k').focus()}
+$('f').onsubmit=function(e){e.preventDefault();var k=$('k').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(!k)return forma('Введите код доступа.');
+ $('b').disabled=true;$('o').textContent='';$('z').hidden=false;$('s').textContent='Проверяю код…';
+ spr({t:'kod',kod:k}).then(function(r){if(!r.ok)return forma('Код не подошёл. Проверьте и введите ещё раз.');$('k').value='';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();return skachat()}).catch(function(){osh(NET)})};
+sw.register('sw.js',{updateViaCache:'none'}).then(function(){return sw.ready}).then(function(){return spr({t:'sost'})}).then(function(r){staraya=r.staraya;return r.kluch?skachat():forma()})
+ .catch(function(){osh('Не открылось. Для первого входа нужен интернет. Проверьте связь и попробуйте ещё раз.')});
+})();
+</script></body></html>
